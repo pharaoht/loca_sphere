@@ -161,14 +161,14 @@ const CalendarV2: React.FC<CalendarProps> = (
         if (minimumStayDays && minimumStayMs && selectedMoveInDate && durationMs < minimumStayMs) {
             return toast.error(`You must stay at least ${minimumStayDays} days`)
         }
-        if (isBookingCalendar && selectedMoveInDate && !selectedMoveOutDate && !isAvailable(selectedMoveInDate.getTime(), desiredDateMs)){
-            return toast.error('Invalid dates.')
-        }
         if (selectedMoveInDate && !selectedMoveOutDate && desiredDateMs > moveInDatesms){
             return setSelectedMoveOutDate(desiredDate)
         }
         if (selectedMoveInDate && selectedMoveOutDate && desiredDateMs > selectedMoveOutDate.getTime()){
             return setSelectedMoveOutDate(desiredDate)
+        }
+        if (isBookingCalendar && selectedMoveInDate && !selectedMoveOutDate && !isAvailable(selectedMoveInDate.getTime(), desiredDateMs)){
+            return toast.error('Invalid dates.')
         }
     };
 
